@@ -62,7 +62,8 @@ class BPETokenizer:
         self.vocab: dict[int, bytes] = {i: bytes([i]) for i in range(256)}
         self.special_tokens: dict[str, int] = {}
         self.inverse_special: dict[int, str] = {}
-
+        self._chunk_cache: dict[str, list[int]] = {}
+        
     @property
     def vocab_size(self) -> int:
         return len(self.vocab) + len(self.special_tokens)
